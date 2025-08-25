@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Havila Vijay | Portfolio</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5fafa;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header {
+      background: linear-gradient(135deg, #006d77, #83c5be);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeInDown 1s ease-in-out;
+    }
+    header img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      margin-bottom: 15px;
+      transition: transform 0.4s ease;
+    }
+    header img:hover {
+      transform: scale(1.1);
+    }
+    header h1 {
+      margin: 10px 0;
+      font-size: 2rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    /* Social Icons in Header */
+    .social-icons {
+      margin-top: 15px;
+    }
+    .social-icons a {
+      color: #fff;
+      margin: 0 10px;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .social-icons a:hover {
+      color: #ffd166;
+    }
+    nav {
+      background: #006d77;
+      padding: 12px;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #ffd166;
+    }
+    section {
+      padding: 50px 20px;
+      max-width: 1100px;
+      margin: auto;
+      animation: fadeInUp 1s ease;
+    }
+    h2 {
+      text-align: center;
+      color: #006d77;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+    }
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+    .skill {
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, background 0.3s;
+      animation: fadeInUp 1s ease;
+    }
+    .skill:hover {
+      transform: translateY(-8px);
+      background: #e6f9f9;
+    }
+    /* Experience */
+    .exp-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+      margin: 20px 0;
+      transition: transform 0.3s;
+    }
+    .exp-card:hover {
+      transform: translateY(-6px);
+    }
+    .exp-card h3 {
+      color: #006d77;
+    }
+    .exp-card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #006d77;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    /* Education */
+    .edu-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .edu-card:hover {
+      transform: translateY(-6px);
+    }
+    .edu-card h3 {
+      color: #006d77;
+      margin-bottom: 8px;
+    }
+    /* Certifications */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .cert-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      transition: transform 0.3s, background 0.3s;
+    }
+    .cert-card:hover {
+      transform: translateY(-8px);
+      background: #eefafa;
+    }
+    .cert-card h4 {
+      color: #006d77;
+      margin-bottom: 10px;
+    }
+    /* Resume Button */
+    .resume {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .resume a {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #006d77;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .resume a:hover {
+      background: #004c52;
+    }
+    /* Footer */
+    footer {
+      background: #006d77;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    footer a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    footer a:hover {
+      color: #ffd166;
+    }
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="havila.png" alt="Profile Photo">
+    <h1>Hi, I'm Havila 👋</h1>
+    <p>Web Developer | Data Scientist | AI Enthusiast</p>
+    <div class="social-icons">
+      <a href="https://www.linkedin.com/in/havila-vijay-2a3b44320" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/havila17" target="_blank">💻 GitHub</a>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#resume">Resume</a>
+  </nav>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">Python</div>
+      <div class="skill">Java</div>
+      <div class="skill">HTML & CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+      <div class="skill">SQL</div>
+      <div class="skill">Data Science</div>
+      <div class="skill">Machine Learning</div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <h2>Experience & Internships</h2>
+
+    <div class="exp-card">
+      <h3>Data Science Intern</h3>
+      <p><strong>Nandha Infotech</strong> | June 2024 – July 2024</p>
+      <ul>
+        <li>Collaborated on a ResNet-based deep learning model for crop disease classification.</li>
+        <li>Created SOPs, handled team presentations, and trained ML models.</li>
+        <li>Analyzed large datasets to identify customer behavior trends.</li>
+      </ul>
+      <a href="datascience.png" target="_blank">View Certificate</a>
+    </div>
+
+    <div class="exp-card">
+      <h3>Artificial Intelligence Intern</h3>
+      <p><strong>Upcoming Internship</strong> | June 2025 – July 2025</p>
+      <ul>
+        <li>Focus on AI model development and deployment.</li>
+        <li>Model predictions with feature selection algorithms.</li>
+        <li>Data cleaning, manipulation, and analysis for ML projects.</li>
+      </ul>
+      <a href="certificate.pdf" target="_blank">View Certificate</a>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu-card">
+      <h3>B.Tech in Artificial Intelligence & Data Science</h3>
+      <p><strong>Karunya Institute of Technology and Sciences</strong></p>
+      <p>2023 – 2027</p>
+      <a href="https://www.karunya.edu" target="_blank">Visit University Website</a>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert-card"><h4>Data Engineering with Spark</h4><p>Databricks Delta Lake, Infosys Springboard</p></div>
+      <div class="cert-card"><h4>PCAP: Programming Essentials in Python</h4><p>Infosys Springboard</p></div>
+      <div class="cert-card"><h4>Java Programming Fundamentals</h4><p>Infosys Springboard</p></div>
+      <div class="cert-card"><h4>MongoDB Python Developer Path</h4></div>
+      <div class="cert-card"><h4>CCNA: Switching, Routing & Wireless Essentials</h4><p>Cisco</p></div>
+    </div>
+  </section>
+
+  <!-- Resume -->
+  <section id="resume">
+    <h2>Resume</h2>
+    <div class="resume">
+      <a href="res.pdf" download>Download My Resume</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Connect with me:</p>
+    <a href="https://www.linkedin.com/in/havila-vijay-2a3b44320" target="_blank">LinkedIn</a> |
+    <a href="https://github.com/havila17" target="_blank">GitHub</a>
+  </footer>
+
+</body>
+</html>
+
+
+
+
+

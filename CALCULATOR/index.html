@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Apps</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #222;
+    }
+    a {
+      display: inline-block;
+      margin: 20px;
+      padding: 15px 30px;
+      font-size: 18px;
+      text-decoration: none;
+      background: #333;
+      color: #fff;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #00b894;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 Welcome to My Apps</h1>
+  <p>Click below to open your calculator:</p>
+  
+  <a href="../my_calculator.html" target="_blank">Open My Calculator</a>
+</body>
+</html>
+<link rel="manifest" href="manifest.json">
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>

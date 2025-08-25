@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Havila | Interactive App Landing</title>
+<meta name="theme-color" content="#6a0dad" />
+<style>
+  /* ========= Base / Reset ========= */
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#f7f7fb;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --brand:#6a0dad;           /* purple */
+    --brand-2:#0e9aa7;         /* teal */
+    --accent:#ffe66d;          /* yellow */
+    --lav:#ede7f6;             /* lavender tint */
+    --ring:rgba(106,13,173,.22);
+    --shadow:0 10px 20px rgba(0,0,0,.08);
+    --good:#16a34a; --bad:#dc2626; --info:#2563eb;
+  }
+  [data-theme="dark"]{
+    --bg:#0f172a; --card:#111827; --text:#e5e7eb; --muted:#94a3b8;
+    --ring:rgba(14,154,167,.35); --shadow:0 10px 20px rgba(0,0,0,.4)
+  }
+  html,body{height:100%}
+  body{
+    margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;
+    color:var(--text);
+    background: linear-gradient(135deg,#e9e1ff, #c3e0f0 35%, #e8d9ff 70%, #f5fcff);
+    background-attachment: fixed;
+  }
+  [data-theme="dark"] body, [data-theme="dark"]{
+    background: radial-gradient(1200px 800px at 10% -10%, #1e1b4b 0%, #0f172a 50%, #0b1220 100%);
+  }
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  .container{max-width:1200px;margin-inline:auto;padding:0 1.25rem}
+
+  /* ========= Header / Nav ========= */
+  header{
+    position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(9px);
+    background:color-mix(in srgb, var(--card) 85%, transparent);
+    border-bottom:1px solid color-mix(in srgb,var(--ring) 35%, transparent);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.5px}
+  .badge{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:var(--shadow)}
+  .nav ul{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0}
+  .nav a{font-weight:600;color:var(--text);opacity:.85}
+  .nav a.active,.nav a:hover{color:var(--brand-2)}
+  .actions{display:flex;align-items:center;gap:.6rem}
+  .btn,button{cursor:pointer}
+  .btn{
+    padding:.62rem 1rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--ring) 55%, transparent);
+    background:var(--card); color:var(--text); box-shadow:var(--shadow); font-weight:700;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border:none;color:#fff}
+  .btn.ghost{background:transparent;border-color:color-mix(in srgb,var(--brand) 40%, transparent)}
+  .hamb{display:none}
+  .theme-toggle{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--ring) 55%, transparent);background:var(--card)}
+  .snow-trigger{white-space:nowrap}
+
+  /* mobile menu */
+  #mobileMenu{display:none}
+  @media (max-width: 860px){
+    .nav ul{display:none}
+    .hamb{display:inline-flex}
+    #mobileMenu{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease}
+    #mobileMenu.open{max-height:420px}
+    #mobileMenu ul{list-style:none;margin:0;padding:.5rem 0;display:grid;gap:.25rem}
+    #mobileMenu a{padding:.6rem;border-radius:10px;display:block}
+    #mobileMenu a:hover{background:color-mix(in srgb,var(--ring) 25%, transparent)}
+  }
+
+  /* ========= Hero ========= */
+  .hero{
+    padding:clamp(3rem,7vw,6rem) 0 3rem;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center
+  }
+  .hero h1{font-size:clamp(2.2rem,4.2vw,3.5rem);line-height:1.1;margin:.2rem 0 .75rem;color:var(--brand)}
+  .hero p{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--muted);max-width:62ch}
+  .hero .cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  .hero-ill{
+    aspect-ratio:4/3;border-radius:18px;background:
+      radial-gradient(900px 300px at -20% -30%, #fff6 0%, transparent 50%),
+      linear-gradient(135deg, var(--lav), #c8fff4);
+    box-shadow:var(--shadow); display:grid; place-items:center; position:relative; overflow:hidden
+  }
+  .spark{position:absolute;width:140%;height:140%;opacity:.17;background:
+      conic-gradient(from 0deg,#fff 0 10%,transparent 10% 20%,#fff 20% 30%,transparent 30% 40%,
+                     #fff 40% 50%,transparent 50% 60%,#fff 60% 70%,transparent 70% 100%);animation:spin 14s linear infinite}
+  @keyframes spin{to{transform:rotate(1turn)}}
+  .floating{position:absolute;inset:auto 10% 10% auto;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+    padding:.7rem 1rem;border-radius:14px;box-shadow:var(--shadow);animation:pop 4s ease-in-out infinite}
+  @keyframes pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* ========= Sections ========= */
+  section{padding:3.5rem 0}
+  .section-title{font-size:clamp(1.5rem,2.2vw,2rem);margin:0 0 .6rem}
+  .section-sub{color:var(--muted);margin:0 0 1.6rem}
+
+  /* Features grid */
+  .grid{display:grid;gap:1.2rem}
+  .grid.features{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width: 900px){.hero{grid-template-columns:1fr}.grid.features{grid-template-columns:1fr 1fr}}
+  @media (max-width: 600px){.grid.features{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border-radius:16px;padding:1.2rem;box-shadow:var(--shadow);
+    border:1px solid color-mix(in srgb,var(--ring) 55%, transparent); transition:transform .25s ease, box-shadow .25s ease
+  }
+  .card:hover{transform:translateY(-6px)}
+  .card h3{margin:.2rem 0 .4rem;color:var(--brand)}
+  .tag{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:color-mix(in srgb,var(--brand-2) 15%, transparent);color:var(--brand-2);font-size:.8rem;font-weight:700}
+
+  /* Counters */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  @media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid color-mix(in srgb,var(--ring) 55%, transparent);border-radius:16px;padding:1.2rem;text-align:center;box-shadow:var(--shadow)}
+  .stat .num{font-size:1.9rem;color:var(--brand);font-weight:800}
+
+  /* Tabs */
+  .tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+  .tab{padding:.5rem 1rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--ring) 55%, transparent);background:var(--card);font-weight:700}
+  .tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:none}
+  .tabpanes > div{display:none}
+  .tabpanes > div.active{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+  @media (max-width:900px){.tabpanes > div.active{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.tabpanes > div.active{grid-template-columns:1fr}}
+
+  /* Testimonials slider */
+  .slider{position:relative}
+  .slides{display:flex;overflow:hidden;border-radius:16px}
+  .slide{min-width:100%;padding:1.2rem;background:var(--card);border:1px solid color-mix(in srgb,var(--ring) 55%, transparent)}
+  .slider .navbtn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:var(--card);box-shadow:var(--shadow)}
+  .slider .prev{left:-.6rem}.slider .next{right:-.6rem}
+
+  /* Pricing */
+  .pricing{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+  @media (max-width:900px){.pricing{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.pricing{grid-template-columns:1fr}}
+  .price .cost{font-size:2rem;font-weight:800;color:var(--brand)}
+  .plan-badge{display:inline-block;margin-left:.5rem;padding:.1rem .5rem;border-radius:999px;background:color-mix(in srgb,var(--brand) 18%, transparent);color:var(--brand);font-weight:800;font-size:.75rem}
+
+  /* FAQ */
+  .faq .q{background:var(--card);border:1px solid color-mix(in srgb,var(--ring) 55%, transparent);border-radius:14px;margin:.6rem 0}
+  .faq button{all:unset;display:flex;justify-content:space-between;gap:1rem;padding:1rem;cursor:pointer}
+  .faq .a{max-height:0;overflow:hidden;padding:0 1rem;transition:max-height .3s ease}
+  .faq .q.open .a{max-height:320px;padding:0 1rem 1rem}
+  .faq .a .mini{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+
+  /* Newsletter */
+  .nl{display:flex;gap:.5rem;flex-wrap:wrap}
+  .input{
+    width:100%;max-width:360px;padding:.8rem 1rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--ring) 55%, transparent);
+    background:var(--card);color:var(--text);outline:none
+  }
+  .input:focus{box-shadow:0 0 0 4px var(--ring)}
+
+  /* Contact */
+  .contact-grid{display:grid;gap:1rem;grid-template-columns:1.1fr .9fr}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+  form .row{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+  @media (max-width:600px){form .row{grid-template-columns:1fr}}
+  textarea{min-height:120px}
+  .error{color:var(--bad);font-size:.85rem}
+  .success{color:var(--good);font-weight:700}
+
+  /* Toast / Modal / Back-to-top */
+  .toast{position:fixed;right:1rem;bottom:1rem;background:var(--card);border:1px solid color-mix(in srgb,var(--ring) 55%, transparent);padding:.9rem 1rem;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(20px);transition:.3s;z-index:99999}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:1rem;z-index:9999}
+  .modal .panel{max-width:560px;width:100%;background:var(--card);border-radius:16px;padding:1.2rem;border:1px solid color-mix(in srgb,var(--ring) 55%, transparent)}
+  .modal h3{margin:.2rem 0 .6rem}
+  .modal .grid2{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+  .modal .grid2 .full{grid-column:1/-1}
+  .backtotop{position:fixed;right:1rem;bottom:1rem;border:none;border-radius:50%;width:46px;height:46px;display:none;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:var(--shadow);z-index:9999}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* Snowflakes */
+  .snowflake{position:fixed;top:-10px;color:#fff;font-size:20px;pointer-events:none;animation:fall linear forwards;z-index:9999;text-shadow:0 0 8px rgba(255,255,255,.7)}
+  @keyframes fall{to{transform:translateY(100vh) rotate(360deg);opacity:.2}}
+
+  /* Responsive helper bar */
+  .respbar{position:fixed;left:50%;transform:translateX(-50%);bottom:.75rem;background:var(--card);border:1px solid color-mix(in srgb,var(--ring) 55%, transparent);box-shadow:var(--shadow);border-radius:999px;display:flex;align-items:center;gap:.6rem;padding:.4rem .8rem;z-index:9999}
+  .respbar small{color:var(--muted)}
+  .respbar .hide{border:none;background:transparent;font-weight:800}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <span class="badge"></span>
+      <span>Havila</span>
+    </div>
+    <ul id="deskNav">
+      <li><a href="#hero" class="navlink active">Home</a></li>
+      <li><a href="#features" class="navlink">Features</a></li>
+      <li><a href="#services" class="navlink">Services</a></li>
+      <li><a href="#pricing" class="navlink">Pricing</a></li>
+      <li><a href="#survey" class="navlink">Survey</a></li>
+      <li><a href="#jobs" class="navlink">Jobs</a></li>
+      <li><a href="#faq" class="navlink">FAQ</a></li>
+      <li><a href="#contact" class="navlink">Contact</a></li>
+    </ul>
+    <div class="actions">
+      <button class="theme-toggle" id="themeBtn" title="Toggle theme">🌓</button>
+      <button class="btn ghost snow-trigger" id="snowHero">❄ Magic</button>
+      <button class="btn hamb" id="hamb">☰</button>
+      <a class="btn primary" href="#contact">Get Started</a>
+    </div>
+  </div>
+  <!-- mobile menu -->
+  <div class="container" id="mobileMenu">
+    <ul>
+      <li><a href="#hero" class="navlink">Home</a></li>
+      <li><a href="#features" class="navlink">Features</a></li>
+      <li><a href="#services" class="navlink">Services</a></li>
+      <li><a href="#pricing" class="navlink">Pricing</a></li>
+      <li><a href="#survey" class="navlink">Survey</a></li>
+      <li><a href="#jobs" class="navlink">Jobs</a></li>
+      <li><a href="#faq" class="navlink">FAQ</a></li>
+      <li><a href="#contact" class="navlink">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero container" id="hero">
+    <div>
+      <h1>Build fast, beautiful, and secure experiences.</h1>
+      <p>Welcome to Havila’s interactive landing page—crafted for real users with delightful animations, smooth performance, and practical features. Click “Magic” for snow ❄ only when you want it.</p>
+      <div class="cta">
+        <a href="#features" class="btn primary">Explore Features</a>
+        <button class="btn ghost" id="openVideo">Watch Demo</button>
+      </div>
+    </div>
+    <div class="hero-ill" aria-hidden="true">
+  <img src="https://source.unsplash.com/900x600/?technology,app" 
+       alt="App Preview"
+       style="border-radius:18px; width:100%; height:auto; object-fit:cover;" />
+  <div class="floating">✨ 100% Responsive</div>
+</div>
+
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Powerful Features</h2>
+      <p class="section-sub">Everything you expect from a modern app landing—plus some playful touches.</p>
+      <div class="grid features">
+        <article class="card reveal">
+          <span class="tag">Fast</span>
+          <h3>⚡ Blazing Performance</h3>
+          <p>Optimized DOM, lightweight JS, and hardware-accelerated animations.</p>
+          <button class="btn ghost snow-trigger">Make it Snow ❄</button>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Responsive</span>
+          <h3>📱 Works Everywhere</h3>
+          <p>Looks great on mobiles, tablets, and desktops with fluid grids.</p>
+          <button class="btn ghost" data-toast="Checked responsiveness!">Test Responsiveness</button>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Secure</span>
+          <h3>🔒 Privacy First</h3>
+          <p>Clean front-end, no trackers, and sensible, accessible defaults.</p>
+          <button class="btn ghost" data-toast="Security matters ✅">Security Tip</button>
+        </article>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats" style="margin-top:1.2rem">
+        <div class="stat reveal">
+          <div class="num" data-count="1200">0</div>
+          <div class="label">Happy Users</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num" data-count="350">0</div>
+          <div class="label">Projects Launched</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num" data-count="99">0</div>
+          <div class="label">% Uptime</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num" data-count="24">0</div>
+          <div class="label">/7 Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Tabs -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">What We Offer</h2>
+      <p class="section-sub">Switch tabs to explore more.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="design" role="tab">Design</button>
+        <button class="tab" data-tab="dev" role="tab">Development</button>
+        <button class="tab" data-tab="growth" role="tab">Growth</button>
+      </div>
+      <div class="tabpanes">
+        <div id="design" class="active">
+          <div class="card reveal"><h3>🎨 Branding</h3><p>Clean color palettes, typography, and layouts.</p></div>
+          <div class="card reveal"><h3>🧭 UX Flows</h3><p>User-first journeys and micro-interactions.</p></div>
+          <div class="card reveal"><h3>🧩 Prototyping</h3><p>Rapid mockups to validate ideas quickly.</p></div>
+        </div>
+        <div id="dev">
+          <div class="card reveal"><h3>⚛ Front-end</h3><p>HTML, CSS, JS with accessibility baked-in.</p></div>
+          <div class="card reveal"><h3>🗄 APIs</h3><p>Clean interfaces and integration strategies.</p></div>
+          <div class="card reveal"><h3>🧪 Testing</h3><p>Quality checks to keep things robust.</p></div>
+        </div>
+        <div id="growth">
+          <div class="card reveal"><h3>📈 Analytics-ready</h3><p>Hook into tooling when you add a backend.</p></div>
+          <div class="card reveal"><h3>✉️ Email Capture</h3><p>Newsletter with validation & toasts.</p></div>
+          <div class="card reveal"><h3>🤝 Community</h3><p>Feedback loops that people enjoy.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Slider -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">What People Say</h2>
+      <p class="section-sub">Simple, accessible slider.</p>
+      <div class="slider reveal">
+        <button class="navbtn prev" aria-label="Prev">◀</button>
+        <div class="slides" id="slides">
+          <div class="slide">“Havila’s page feels like a real app. Smooth and classy.” — Alex</div>
+          <div class="slide">“Loved the snow button! Small details matter.” — Priya</div>
+          <div class="slide">“Fast, responsive, and easy to navigate.” — Rahul</div>
+        </div>
+        <button class="navbtn next" aria-label="Next">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Simple Pricing</h2>
+      <p class="section-sub">Choose what fits. (Free gives <b>1 month access</b>.)</p>
+      <div class="pricing">
+        <div class="card price reveal" id="plan-free">
+          <h3>Starter <span class="plan-badge" id="freeBadge" style="display:none">Active</span></h3>
+          <p class="cost">₹0</p>
+          <p>1 month free access • Basic features</p>
+          <button class="btn primary" id="btnFree">Get Free</button>
+        </div>
+        <div class="card price reveal" id="plan-pro" style="outline:3px solid var(--brand-2)">
+          <h3>Pro</h3>
+          <p class="cost">₹499</p>
+          <p>All essentials + priority support</p>
+          <button class="btn primary" id="btnPro">Go Pro</button>
+        </div>
+        <div class="card price reveal" id="plan-biz">
+          <h3>Business</h3>
+          <p class="cost">₹1499</p>
+          <p>Teams, collaboration, and SLAs</p>
+          <button class="btn primary" id="btnBiz">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Survey -->
+  <section id="survey">
+    <div class="container">
+      <h2 class="section-title">Quick Survey</h2>
+      <p class="section-sub">Help us improve this app experience.</p>
+
+      <div class="card reveal">
+        <form id="surveyForm">
+          <div style="display:grid;gap:.8rem">
+            <div>
+              <label><b>1) How useful is this landing page?</b></label>
+              <div id="stars" style="font-size:1.4rem;display:flex;gap:.3rem;cursor:pointer" aria-label="Star rating">
+                <span data-s="1">☆</span><span data-s="2">☆</span><span data-s="3">☆</span><span data-s="4">☆</span><span data-s="5">☆</span>
+              </div>
+            </div>
+
+            <div>
+              <label><b>2) Which feature do you like most?</b></label>
+              <div style="display:grid;gap:.4rem;margin-top:.3rem">
+                <label><input type="radio" name="fav" value="Design" required /> Design & Animations</label>
+                <label><input type="radio" name="fav" value="Pricing" /> Pricing & Checkout</label>
+                <label><input type="radio" name="fav" value="Jobs" /> Jobs & Offers</label>
+                <label><input type="radio" name="fav" value="Survey" /> Survey & Feedback</label>
+              </div>
+            </div>
+
+            <div>
+              <label><b>3) Any comments?</b></label>
+              <textarea class="input" id="svComment" placeholder="Your thoughts..." required></textarea>
+            </div>
+
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <button class="btn primary" type="submit">Submit Survey</button>
+              <button class="btn ghost snow-trigger" type="button">❄ Snow</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Live results -->
+        <div style="margin-top:1rem">
+          <h4 style="margin:.2rem 0 .6rem">Live Results</h4>
+          <div id="resultStars" aria-live="polite">Average: –</div>
+          <div id="favBars" style="display:grid;gap:.5rem;margin-top:.6rem"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">FAQ</h2>
+      <div class="faq">
+        <div class="q reveal">
+          <button aria-expanded="false"><span>Is this a real app?</span><span>+</span></button>
+          <div class="a">
+            <p>Front-end behaves like a SPA. Connect a backend to store survey/feedback, process real payments, or send emails.</p>
+            <div class="mini"><button class="btn ghost snow-trigger" type="button">❄ Snow</button></div>
+          </div>
+        </div>
+        <div class="q reveal">
+          <button aria-expanded="false"><span>How does the Free plan work?</span><span>+</span></button>
+          <div class="a"><p>Click <b>Get Free</b>. You’ll see the plan marked <i>Active</i> for 30 days (simulated). You can upgrade anytime.</p></div>
+        </div>
+        <div class="q reveal">
+          <button aria-expanded="false"><span>Is the checkout secure?</span><span>+</span></button>
+          <div class="a"><p>This demo validates card details locally (Luhn). For production, add a PCI-compliant provider like Stripe or Razorpay.</p></div>
+        </div>
+        <div class="q reveal">
+          <button aria-expanded="false"><span>Can I apply to jobs from here?</span><span>+</span></button>
+          <div class="a"><p>Yes—open any job card to see stipend/salary, description, and an apply button (demo modal).</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jobs & Offers -->
+  <section id="jobs">
+    <div class="container">
+      <h2 class="section-title">Jobs & Offers</h2>
+      <p class="section-sub">Opportunities similar to corporate career portals.</p>
+      <div class="grid features">
+        <article class="card reveal">
+          <span class="tag">₹30k–₹45k / month</span>
+          <h3>Frontend Developer</h3>
+          <p>Work on responsive UI and animations.</p>
+          <button class="btn primary job-open" data-job="fe">View Details</button>
+        </article>
+        <article class="card reveal">
+          <span class="tag">₹25k–₹35k / month</span>
+          <h3>UI/UX Designer</h3>
+          <p>Create flows, prototypes, and design systems.</p>
+          <button class="btn primary job-open" data-job="ux">View Details</button>
+        </article>
+        <article class="card reveal">
+          <span class="tag">₹10k–₹20k / month (stipend)</span>
+          <h3>Intern – Full Stack</h3>
+          <p>Mentored projects, real deliverables.</p>
+          <button class="btn primary job-open" data-job="intern">View Details</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="newsletter">
+    <div class="container">
+      <h2 class="section-title">Join the Newsletter</h2>
+      <p class="section-sub">No spam—just useful updates.</p>
+      <form id="nlForm" class="nl" novalidate>
+        <input class="input" type="email" id="nlEmail" placeholder="your@email.com" required />
+        <button class="btn primary" type="submit">Subscribe</button>
+      </form>
+      <div id="nlError" class="error" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Havila</h2>
+      <p class="section-sub">We’d love feedback or questions.</p>
+      <div class="contact-grid">
+        <div class="card reveal">
+          <h3>Contact Info</h3>
+          <p><b>Name:</b> Havila</p>
+          <p><b>Phone:</b> <a href="tel:+916363582143">6363582143</a></p>
+          <p><b>Email:</b> <a href="mailto:havila@karunya.edu.in">havila@karunya.edu.in</a></p>
+          <p><b>Location:</b> India</p>
+          <p>Prefer email? Click the address above to open your mail app.</p>
+          <button class="btn ghost snow-trigger" type="button">❄ Snow</button>
+        </div>
+
+        <form id="fbForm" class="card reveal" novalidate>
+          <h3>Send Feedback</h3>
+          <div class="row">
+            <div>
+              <label>Name</label>
+              <input class="input" id="name" required />
+            </div>
+            <div>
+              <label>Email</label>
+              <input class="input" id="email" type="email" required />
+            </div>
+          </div>
+          <div style="margin-top:.6rem">
+            <label>Message</label>
+            <textarea class="input" id="msg" required></textarea>
+          </div>
+          <div id="fbError" class="error" aria-live="polite"></div>
+          <div style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn primary" type="submit">Send</button>
+            <button class="btn ghost snow-trigger" type="button">❄ Snow here</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.2rem 0">
+    <div>© <span id="year"></span> Havila • All rights reserved</div>
+    <div><a href="#hero">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">Done!</div>
+
+<!-- Success Modal -->
+<div class="modal" id="modal">
+  <div class="panel">
+    <h3>Thanks for your feedback! ✅</h3>
+    <p>We’ve recorded your message locally. Hook up a backend later to send emails automatically.</p>
+    <div style="display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem">
+      <button class="btn" id="closeModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal" aria-hidden="true">
+  <div class="panel">
+    <h3>Checkout — Pro Plan (₹499)</h3>
+    <form id="checkoutForm" novalidate class="grid2">
+      <div>
+        <label>Cardholder Name</label>
+        <input class="input" id="ccName" required />
+      </div>
+      <div>
+        <label>Email</label>
+        <input class="input" id="ccEmail" type="email" required />
+      </div>
+      <div class="full">
+        <label>Card Number</label>
+        <input class="input" id="ccNumber" inputmode="numeric" placeholder="4242 4242 4242 4242" required />
+      </div>
+      <div>
+        <label>Expiry (MM/YY)</label>
+        <input class="input" id="ccExp" inputmode="numeric" placeholder="12/28" required />
+      </div>
+      <div>
+        <label>CVV</label>
+        <input class="input" id="ccCvv" inputmode="numeric" placeholder="123" required />
+      </div>
+      <div class="full">
+        <label>Billing Address</label>
+        <input class="input" id="ccAddr" required />
+      </div>
+      <div id="ccErr" class="error full" aria-live="polite"></div>
+      <div class="full" style="display:flex;justify-content:flex-end;gap:.5rem">
+        <button type="button" class="btn" id="chkClose">Cancel</button>
+        <button class="btn primary" type="submit">Pay ₹499</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Sales Modal -->
+  <div id="salesModal" class="modal"> … </div>
+  <div class="panel">
+    <h3>Contact Sales — Business Plan</h3>
+    <form id="salesForm" novalidate>
+      <div class="grid2">
+        <div><label>Company</label><input class="input" id="co" required /></div>
+        <div><label>Email</label><input class="input" id="coEmail" type="email" required /></div>
+        <div class="full"><label>Message</label><textarea class="input" id="coMsg" required></textarea></div>
+      </div>
+      <div id="salesErr" class="error" aria-live="polite"></div>
+      <div style="display:flex;justify-content:flex-end;gap:.5rem;margin-top:.6rem">
+        <button class="btn" type="button" id="salesClose">Close</button>
+        <button class="btn primary" type="submit">Request Callback</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Job Detail Modals -->
+<div id="jobModal" class="modal"> … </div>
+  <div class="panel" id="jobPanel">
+    <!-- content injected by JS -->
+  </div>
+</div>
+
+<!-- Back to top -->
+ <button id="backToTop">↑</button>
+<button class="backtotop" id="topBtn" title="Back to top">↑</button>
+
+<!-- Responsive helper bar -->
+<div class="respbar" id="respBar">Screen: <span id="respSize"></span></div>
+
+  <small>Width: <span id="vw">-</span>px</small>
+  <button class="hide" id="hideResp" title="Hide">✕</button>
+</div>
+
+<script>
+/* ======= Utilities ======= */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* Year */
+$("#year").textContent = new Date().getFullYear();
+
+/* Theme toggle */
+const root = document.documentElement;
+const THEME_KEY = "theme-pref";
+function setTheme(mode){ root.setAttribute("data-theme", mode); localStorage.setItem(THEME_KEY, mode); }
+setTheme(localStorage.getItem(THEME_KEY) || "light");
+$("#themeBtn").addEventListener("click",()=> setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark"));
+
+/* Mobile menu */
+const hamb=$("#hamb"), mm=$("#mobileMenu");
+if(hamb){ hamb.addEventListener("click",()=> mm.classList.toggle("open")); }
+
+/* Smooth scroll + active link */
+$$('a.navlink').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const id=a.getAttribute('href'); if(id?.startsWith("#")){ e.preventDefault();
+      document.querySelector(id).scrollIntoView({behavior:"smooth"});
+      mm.classList.remove("open");
+    }
+  });
+});
+const sections=[..."#hero,#features,#services,#pricing,#survey,#jobs,#faq,#contact".split(",")].map(id=>$(id));
+const navlinks=[...$$(".navlink")];
+function onScroll(){
+  const y=window.scrollY+120;
+  let current="#hero";
+  sections.forEach(sec=>{ if(sec.offsetTop<=y) current="#"+sec.id; });
+  navlinks.forEach(l=>l.classList.toggle("active", l.getAttribute("href")===current));
+}
+document.addEventListener("scroll", onScroll); onScroll();
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); } });
+},{threshold:.12});
+$$(".reveal").forEach(el=>io.observe(el));
+
+/* Animated counters */
+function animateNumber(el,to){
+  const dur=1200, start=performance.now(), from=0;
+  function tick(t){
+    const p=Math.min((t-start)/dur,1); el.textContent=Math.round(from+(to-from)*p);
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+$$(".stat .num").forEach(el=>animateNumber(el, Number(el.dataset.count||0)));
+
+/* Tabs */
+$$(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    $$(".tab").forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+    $$(".tabpanes > div").forEach(p=>p.classList.remove("active"));
+    $("#"+tab.dataset.tab).classList.add("active");
+  });
+});
+/* Default tab content visible */
+$("#design").classList.add("active");
+
+/* Slider */
+const slides=$("#slides"); let idx=0;
+function go(n){ const total=slides.children.length; idx=(n+total)%total; slides.style.transform=`translateX(-${idx*100}%)`; }
+$(".prev").addEventListener("click",()=>go(idx-1));
+$(".next").addEventListener("click",()=>go(idx+1));
+setInterval(()=>go(idx+1), 4500);
+
+/* FAQ accordion */
+$$(".faq .q button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const q=btn.parentElement; q.classList.toggle("open");
+    btn.setAttribute("aria-expanded", q.classList.contains("open"));
+  });
+});
+
+/* Newsletter validation + toast */
+const toast=$("#toast");
+function showToast(msg){ toast.textContent=msg; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"),1800); }
+$("#nlForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const email=$("#nlEmail").value.trim();
+  const err=$("#nlError");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent="Please enter a valid email."; return; }
+  err.textContent=""; showToast("Subscribed! 🎉");
+  e.target.reset();
+});
+
+/* Feedback form (front-end only) */
+const modal=$("#modal"); $("#closeModal").addEventListener("click",()=>modal.style.display="none");
+$("#openVideo").addEventListener("click",()=>{ showToast("Demo coming soon!"); });
+$("#fbForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const name=$("#name").value.trim();
+  const email=$("#email").value.trim();
+  const msg=$("#msg").value.trim();
+  const err=$("#fbError");
+  if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !msg){
+    err.textContent="Please fill all fields with a valid email.";
+    return;
+  }
+  err.textContent="";
+  modal.style.display="grid";   // success modal
+  makeSnow(16);
+  e.target.reset();
+});
+
+/* Back to top button */
+const topBtn=$("#topBtn");
+document.addEventListener("scroll",()=>{ topBtn.style.display = window.scrollY>600 ? "grid":"none"; });
+topBtn.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+/* Snow: only when you click chosen buttons */
+function makeSnow(burst=20){
+  for(let i=0;i<burst;i++){
+    const s=document.createElement("div");
+    s.className="snowflake";
+    s.textContent="❄";
+    s.style.left=Math.random()*innerWidth + "px";
+    s.style.fontSize=(12+Math.random()*18)+"px";
+    s.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 5500);
+  }
+}
+$("#snowHero").addEventListener("click", ()=>makeSnow(26));
+$$(".snow-trigger").forEach(btn=>btn.addEventListener("click", ()=>makeSnow(18)));
+
+/* Toast triggers on feature buttons with data-toast */
+$$("[data-toast]").forEach(b=>b.addEventListener("click",()=>showToast(b.dataset.toast)));
+
+/* ======= Pricing / Plans ======= */
+const freeBadge=$("#freeBadge");
+$("#btnFree").addEventListener("click", ()=>{
+  freeBadge.style.display="inline-block";
+  $("#plan-free").style.outline="3px solid var(--good)";
+  showToast("Free plan activated for 1 month! 🎉");
+  makeSnow(20);
+});
+
+const checkoutModal=$("#checkoutModal");
+$("#btnPro").addEventListener("click", ()=> checkoutModal.style.display="grid");
+$("#chkClose").addEventListener("click", ()=> checkoutModal.style.display="none");
+
+/* Simple Luhn validation */
+function validCard(number){
+  const digits=number.replace(/\s+/g,"");
+  if(!/^\d{13,19}$/.test(digits)) return false;
+  let sum=0, alt=false;
+  for(let i=digits.length-1;i>=0;i--){
+    let d=parseInt(digits[i],10);
+    if(alt){ d*=2; if(d>9) d-=9; }
+    sum+=d; alt=!alt;
+  }
+  return sum%10===0;
+}
+function validExpiry(v){ const m=v.split("/")[0], y=v.split("/")[1]; if(!/^\d{2}\/\d{2}$/.test(v)) return false; const mm=+m, yy=+("20"+y); if(mm<1||mm>12) return false; const now=new Date(); const last=new Date(yy, mm, 0); return last>=now; }
+function validCVV(v){ return /^\d{3,4}$/.test(v); }
+
+$("#checkoutForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const err=$("#ccErr");
+  const name=$("#ccName").value.trim();
+  const email=$("#ccEmail").value.trim();
+  const num=$("#ccNumber").value.replace(/[^\d]/g,"");
+  const exp=$("#ccExp").value.trim();
+  const cvv=$("#ccCvv").value.trim();
+  const addr=$("#ccAddr").value.trim();
+  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!validCard(num)||!validExpiry(exp)||!validCVV(cvv)||!addr){
+    err.textContent="Please check your details (card number/expiry/CVV/email).";
+    return;
+  }
+  err.textContent="";
+  checkoutModal.style.display="none";
+  showToast("Payment successful. Pro activated! ✅");
+  makeSnow(24);
+  // mark Pro visually
+  $("#plan-pro").style.outline="3px solid var(--good)";
+});
+
+const salesModal=$("#salesModal");
+$("#btnBiz").addEventListener("click", ()=> salesModal.style.display="grid");
+$("#salesClose").addEventListener("click", ()=> salesModal.style.display="none");
+$("#salesForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const co=$("#co").value.trim(), em=$("#coEmail").value.trim(), ms=$("#coMsg").value.trim();
+  if(!co || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || !ms){ $("#salesErr").textContent="Please provide company, valid email, and message."; return; }
+  $("#salesErr").textContent=""; salesModal.style.display="none"; showToast("Thanks! Sales will reach out."); makeSnow(16);
+});
+
+/* ======= Survey logic ======= */
+const starEls=[...$("#stars").children];
+let starValue=0;
+starEls.forEach(s=>{
+  s.addEventListener("mouseover",()=> paintStars(+s.dataset.s));
+  s.addEventListener("focus",()=> paintStars(+s.dataset.s));
+  s.addEventListener("click",()=> { starValue=+s.dataset.s; paintStars(starValue); });
+});
+function paintStars(n){
+  starEls.forEach((el,i)=> el.textContent = (i<n)? "★" : "☆");
+}
+const results = {
+  count:0,
+  starsTotal:0,
+  favs:{Design:0,Pricing:0,Jobs:0,Survey:0}
+};
+function renderFavBars(){
+  const wrap=$("#favBars"); wrap.innerHTML="";
+  Object.entries(results.favs).forEach(([k,v])=>{
+    const total = Math.max(results.count,1);
+    const pct = Math.round((v/total)*100);
+    const row=document.createElement("div");
+    row.innerHTML = `<div style="display:flex;justify-content:space-between"><b>${k}</b><span>${pct}%</span></div>
+    <div style="height:10px;border-radius:999px;background:color-mix(in srgb,var(--ring) 30%, transparent);overflow:hidden">
+      <div style="height:100%;width:${pct}%;background:linear-gradient(135deg,var(--brand),var(--brand-2))"></div>
+    </div>`;
+    wrap.appendChild(row);
+  });
+}
+$("#surveyForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const fav = (new FormData(e.target)).get("fav");
+  const comment = $("#svComment").value.trim();
+  if(!starValue || !fav || !comment){ showToast("Please complete all survey fields."); return; }
+  results.count++; results.starsTotal += starValue; results.favs[fav]++; 
+  $("#resultStars").textContent = `Average: ${(results.starsTotal/results.count).toFixed(1)} / 5 (${results.count} votes)`;
+  renderFavBars();
+  e.target.reset(); starValue=0; paintStars(0);
+  showToast("Thanks for your response! 🙏");
+  makeSnow(14);
+});
+renderFavBars();
+
+/* ======= Jobs detail ======= */
+const jobs = {
+  fe:{ title:"Frontend Developer", money:"₹30k–₹45k / month", desc:"Build responsive UIs, animations, and accessible components. Work with modern JS and performance best practices.", apply:"Apply Now" },
+  ux:{ title:"UI/UX Designer", money:"₹25k–₹35k / month", desc:"Design flows, wireframes, prototypes, and maintain design system with developers.", apply:"Apply Now" },
+  intern:{ title:"Intern – Full Stack", money:"₹10k–₹20k / month (stipend)", desc:"Work under mentors, contribute to real modules, learn deployment and testing.", apply:"Apply for Internship" },
+};
+const jobModal=$("#jobModal"), jobPanel=$("#jobPanel");
+$$(".job-open").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const j=jobs[btn.dataset.job];
+    jobPanel.innerHTML = `
+      <h3>${j.title}</h3>
+      <p><b>Compensation:</b> ${j.money}</p>
+      <p>${j.desc}</p>
+      <div style="display:flex;justify-content:flex-end;gap:.5rem;margin-top:.6rem">
+        <button class="btn" id="jobClose">Close</button>
+        <button class="btn primary" id="jobApply">${j.apply}</button>
+      </div>`;
+    jobModal.style.display="grid";
+    $("#jobClose").addEventListener("click", ()=> jobModal.style.display="none");
+    $("#jobApply").addEventListener("click", ()=>{ showToast("Application submitted (demo)."); jobModal.style.display="none"; makeSnow(12); });
+  });
+});
+
+/* ======= Responsive helper bar ======= */
+const vwSpan=$("#vw"), respbar=$("#respbar");
+function updateVW(){ vwSpan.textContent = Math.round(window.innerWidth); }
+updateVW(); window.addEventListener("resize", updateVW);
+$("#hideResp").addEventListener("click", ()=> respbar.remove());
+</script>
+</body>
+</html>
+
+
+
+
+
